@@ -155,6 +155,71 @@ p.subtitle {
   max-width: 400px;
 }
 
+/* Post meta line under the title: date and reading time */
+p.post-meta {
+  margin-top: -0.6rem;
+  margin-bottom: 1.6rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  font-variant-numeric: lining-nums;
+}
+
+/* Boxed editor's note, e.g. an update on an older post.
+   The border is drawn with masks so it can be wavy with round corners:
+   ::before draws the four corner arcs and the left and right edges,
+   ::after draws the top and bottom edges. */
+.callout {
+  --callout-wave-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6' fill='none'%3E%3Cpath d='M0 3Q5 0.5 10 3T20 3' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --callout-wave-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='20' viewBox='0 0 6 20' fill='none'%3E%3Cpath d='M3 0Q0.5 5 3 10T3 20' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  position: relative;
+  width: 55%;
+  box-sizing: border-box;
+  margin: 0.4rem 0 2.4rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.callout::before,
+.callout::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  background: var(--border);
+  pointer-events: none;
+}
+
+.callout::before {
+  padding: 16px 0;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 16A13 13 0 0 1 16 3' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") top left / 16px 16px no-repeat border-box,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M0 3A13 13 0 0 1 13 16' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") top right / 16px 16px no-repeat border-box,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M13 0A13 13 0 0 1 0 13' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") bottom right / 16px 16px no-repeat border-box,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M16 13A13 13 0 0 1 3 0' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") bottom left / 16px 16px no-repeat border-box,
+    var(--callout-wave-v) left / 6px 20px no-repeat round content-box,
+    var(--callout-wave-v) right / 6px 20px no-repeat round content-box;
+}
+
+.callout::after {
+  padding: 0 16px;
+  mask:
+    var(--callout-wave-h) top / 20px 6px round no-repeat content-box,
+    var(--callout-wave-h) bottom / 20px 6px round no-repeat content-box;
+}
+
+.callout p {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.75rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.callout__label {
+  font-style: normal;
+  color: var(--text);
+}
+
 .numeral {
   font-family: et-book-roman-old-style;
 }
@@ -596,7 +661,8 @@ ul.link-list a:not(.skip-link):not(:hover):not(:focus-visible) {
   hr,
   section > p,
   section > footer,
-  section > table {
+  section > table,
+  .callout {
     width: 100%;
   }
 
