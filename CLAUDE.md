@@ -10,7 +10,7 @@ Personal site for Will Miner (williamminer.com), hosted on GitHub Pages. Plain s
 
 - **Pages**: `index.html` (homepage). Blog posts go in one folder each under `blog/`; none are published right now. The three earlier posts were taken down in December 2026 and can be restored from commit `f2de912`
 - **Styling**: Single `style.css` shared by every page. Colors are CSS variables on `:root` with a dark-mode override. Type is Newsreader from Google Fonts.
-- **JavaScript**: Only a small inline script in `index.html` that reveals the page once fonts load (avoids layout shift)
+- **JavaScript**: A small inline script in `index.html` that reveals the page once fonts load (avoids layout shift), and `smoke.js`, the WebGL smoke in the footer. Smoke colors are the `--smoke-*` variables in `style.css`
 - **Deployment**: Static files served directly via GitHub Pages; custom domain set in `CNAME`
 
 ## Development
@@ -29,6 +29,7 @@ No build, lint, or test setup.
 - `index.html` - Homepage: intro, Speaking and writing, Projects
 - `blog/<slug>/index.html` - Published posts (currently none); `blog/<slug>.md` is the source draft
 - `style.css` - All styling, light and dark themes
+- `smoke.js` - Footer smoke: noise shader carried by a small CPU fluid simulation; pauses off screen, holds still for reduced motion, and falls back to the CSS gradient without WebGL 2
 - `img/share/` - 1200x630 social share cards (`og:image` / `twitter:image`), one per page
 - `sitemap.xml`, `robots.txt` - Keep the sitemap updated when adding a post
 

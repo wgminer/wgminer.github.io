@@ -16,6 +16,8 @@
   --surface: #e6eaf3;
   --surface-hover: #d8deeb;
   --footer-fade: #ffffff;
+  --smoke-shadow: #a9b8de;
+  --smoke-light: #ffffff;
   --hr: #c8cdd9;
   --danger: #b91c1c;
   --code-bg: rgba(0, 47, 167, 0.06);
@@ -545,7 +547,7 @@ label.margin-toggle:not(.sidenote-number) {
    title→description < heading→list < paragraph and item gaps < section gap */
 section.intro,
 section.list-section,
-section.send-off {
+section.contact {
   padding-top: 0;
   padding-bottom: 0;
 }
@@ -634,32 +636,42 @@ ul.link-list a:not(.skip-link):not(:hover):not(:focus-visible) {
   animation: link-wave 0.5s linear infinite;
 }
 
-.send-off {
-  margin-top: 5rem;
-}
-
-.send-off > p {
-  margin: 0;
-}
-
 /* Footer: the page background fades into a tint. border-image paints the
-   gradient past the footer to the window edges, and 8px down over the body margin. */
+   gradient up behind the end of the page, out to the window edges, and 8px down
+   over the body margin. */
 .site-footer {
+  /* How far the smoke and gradient climb above the footer */
+  --smoke-rise: 20rem;
+  position: relative;
+  isolation: isolate;
   margin-top: 0;
   /* The body has no right gutter, so mirror its left one */
   margin-right: 14.3%;
   padding: 20rem 0 2rem;
-  border-image: linear-gradient(var(--bg), var(--footer-fade)) fill 0 / 0 / 0 100vw 8px;
+  border-image: linear-gradient(var(--bg), var(--footer-fade)) fill 0 / 0 / var(--smoke-rise) 100vw 8px;
 }
 
-.site-footer > p {
-  margin: 0;
+/* Keeps the text in front of the smoke rising behind it */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Drawn by smoke.js, which also sets its position and size */
+.smoke {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+section.contact {
+  margin-top: 5rem;
 }
 
 .contact-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  margin: 0;
   gap: 0.5rem 1.75rem;
 }
 
@@ -678,7 +690,9 @@ ul.link-list a:not(.skip-link):not(:hover):not(:focus-visible) {
     --border-light: #252a3c;
     --surface: #161a28;
     --surface-hover: #1f2436;
-    --footer-fade: #343c62;
+    --footer-fade: #1b2038;
+    --smoke-shadow: #1a2040;
+    --smoke-light: #4c578c;
     --hr: #343a50;
     --danger: #fca5a5;
     --code-bg: rgba(107, 127, 255, 0.1);
@@ -687,9 +701,10 @@ ul.link-list a:not(.skip-link):not(:hover):not(:focus-visible) {
     color-scheme: dark;
   }
 
-  /* Lifted so the links stay readable on the lighter end of the fade */
-  .site-footer {
-    --link: #a3b0ff;
+  /* Lifted so the links stay readable over the smoke */
+  .contact-links {
+    --link: #c4cbff;
+    --link-hover: #eef0ff;
   }
 
   a:not(.skip-link),
