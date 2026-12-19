@@ -12,7 +12,7 @@ You probably only need 2 to 3 projects in your portfolio. For a recent role at S
 
 Only show your best work. Reviewers are forming a fast read on your judgment and taste. One weaker project can dilute the signal from a strong one.
 
-Double check your password. I can’t tell you how many candidates were automatically rejected because the password didn’t work or wasn’t included. If your portfolio is protected, test the full experience before submitting.
+Double check your password. I can’t tell you how many candidates we had to pass on because the password didn’t work or wasn’t included. If your portfolio is protected, test the full experience before submitting.
 
 Skip “Coming Soon” projects. It’s very unlikely a reviewer comes back later. Put the work you want evaluated front and center.
 
@@ -27,5 +27,3 @@ Collaboration matters more than heroics. The best candidates show how they worke
 Tell the story of decisions. Help us understand tradeoffs, disagreements, and how alignment was reached. This signals maturity and real-world experience.
 
 Use big pictures. I often see designers trying to fit an entire 1400px UI onto a slide. Once shared over Zoom, it becomes impossible to read. When discussing a detail, zoom in and focus attention on exactly what you want people to see.
-
-I’ll keep adding to this list as I think of more tips.

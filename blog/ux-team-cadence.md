@@ -17,13 +17,12 @@ If you’ve worked on an Agile team before, you probably already know what this 
 **Why we do it**
 
 1. As the manager, I like stand-up because it keeps me up to date on what everyone is doing and gives me a heads-up about any conversations I need to have that day.
-2. For the ICs, it starts their day and gives them a consistent time to arrive at the office by.
-3. We often pair on design work, Pivotal Labs style, and stand-up is where people typically find a pairing partner.
-4. Finally, because we all work on different product teams, seeing all the other UX folks each morning keeps the team feeling intact.
+2. We often pair on design work, Pivotal Labs style, and stand-up is where people typically find a pairing partner.
+3. Finally, because we all work on different product teams, seeing all the other UX folks each morning keeps the team feeling intact.
 
 **Keys to success**
 
-- **Keep it short and on task.** Because we do stand-up every day, it’s hard to ignore when it’s not going well or taking too long. Especially when you’re just getting started, having someone to gather everyone, cut off ramblers (you know who you are), and keep the group on task is really important.
+- **Keep it short and on task.** Because we do stand-up every day, it’s hard to ignore when it’s not going well or taking too long. Especially when you’re just getting started, having someone to gather everyone, cut off ramblers, and keep the group on task is really important.
 - **Be on time.** Stand-up is so short that being 5 minutes late can double the length of the meeting. Build a culture of being on time, every time. And if necessary, start without the stragglers.
 
 ### Chapter (weekly)
@@ -55,7 +54,7 @@ The setup is the most important part. Feedback without a shared understanding of
 
 ### Team lunch (monthly)
 
-This one should be pretty self-explanatory. Food is awesome. Free food is even better. We have a team lunch to get to know each other on a personal level. We intentionally don’t set an agenda and just let the conversation happen.
+This one should be pretty self-explanatory. We have a team lunch to get to know each other on a personal level. We intentionally don’t set an agenda and just let the conversation happen.
 
 ### UX State of the Union (twice a year)
 
@@ -71,7 +70,7 @@ This was a monthly day where we’d put aside whatever “work” projects we we
 
 **Why it didn’t work**
 
-Two reasons. First, we were constantly rescheduling it around project deadlines. When your team is spread across a number of different products, finding a day where no one is pushing toward some deadline is nearly impossible. Second, giving just one day to “learning” is pretty crappy. Learning should be happening continuously. And if you’re really passionate about learning something, waiting for a designated day at work isn’t realistic.
+Two reasons. First, we were constantly rescheduling it around project deadlines. When your team is spread across a number of different products, finding a day where no one is pushing toward some deadline is nearly impossible. Second, one day a month just isn’t enough. Learning should be happening continuously. And if you’re really passionate about learning something, waiting for a designated day at work isn’t realistic.
 
 ### Show and tell board (weekly)
 
@@ -79,7 +78,7 @@ Each week, typically on Friday, we would print and hang at least one thing we wo
 
 **Why it didn’t work**
 
-The first mistake was doing it on Friday afternoon. Fridays at 2U NYC aren’t exactly the most productive days. We do a big team lunch, which leaves everyone a bit sleepy, and then end the week with a social hour starting around 3:30 or 4. Getting anything from anyone after noon is a chore.
+The first mistake was doing it on Friday afternoon, when everyone was winding down.
 
 The bigger mistake was assuming people would stop and look. A wall of printouts is easy to walk past. Showing our work to the rest of the company ended up working much better in person, in the meetings where decisions were actually being made.
 

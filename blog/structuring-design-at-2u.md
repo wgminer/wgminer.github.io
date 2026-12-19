@@ -4,14 +4,10 @@ _2016_
 
 _2026 update: I wrote this when I was head of UX at 2U. A lot has changed since then, but it’s a nice snapshot of how I was doing things about ten years ago._
 
-As far as I can tell, there aren’t many books or blog posts about how to run a design team. Some of the luminaries in this industry have written about what _makes_ a good team. Yet what the real day-to-day looks like must be some trade secret.
-
-I’m going to be different though. In this post I’m going to talk about how I run the UX team at 2U. I’m doing this for two reasons:
+In this post I’m going to talk about how I run the UX team at 2U. I’m doing this for two reasons:
 
 1. I want a record of how I run things _now_, so that in the future I can look back and see how things have or haven’t changed (who am I kidding, things will _definitely_ change).
 2. When I was a new design manager I desperately needed something like this. It took 18 months for us to iterate our process to the point where things consistently worked. If I had been able to see how another manager did things, it might not have taken so long.
-
-Now that that’s out of the way, let’s get into it.
 
 ## Some background on the company
 
@@ -46,7 +42,7 @@ We try to build cohesion through a few recurring activities. I go into these in 
 - **Daily stand-up** to share what each person is working on that day and find a design pairing partner if needed.
 - **Weekly Chapter** to discuss our practice as designers, the industry, and our place in the company.
 - **Bi-weekly Design Review** to get feedback from the team and explain our process on individual projects.
-- **Monthly team lunch** because it’s a great way to get to know each other outside of work…also food, especially food paid for by the company, is _awesome_.
+- **Monthly team lunch** because it’s a great way to get to know each other outside of work.
 
 ## What’s the role of the “director”?
 
@@ -54,11 +50,11 @@ This is still a hard question for me, and something many new managers struggle w
 
 I’m still not settled on it, but I have landed on a few things.
 
-**First, building and _maintaining_ a kickass team is the top priority.** Your value to the company is that you can keep this fickle bunch of “creative types” happy and coming to work every day.
+**First, building and _maintaining_ a kickass team is the top priority.** Your value to the company is a team that does great work and wants to stay.
 
-**Second, you’re responsible for evangelizing good design within the company.** That may sound like lame consultant-speak, but someone has to stick up for good design and the user’s experience.
+**Second, you’re responsible for evangelizing good design within the company.** Someone has to stick up for it, and for the user’s experience.
 
-**Third, there will always be cross-product work to scratch your creative itch.** Even though most of the design work happens at the product level, a project will frequently span several teams. As the person who sees across everything, you’re uniquely suited to handle that kind of work.
+**Third, there will always be cross-product work for you to take on.** Even though most of the design work happens at the product level, a project will frequently span several teams. As the person who sees across everything, you’re uniquely suited to handle that kind of work.
 
 ## Final thoughts
 
