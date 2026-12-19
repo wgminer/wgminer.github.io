@@ -675,6 +675,73 @@ section.contact {
   gap: 0.5rem 1.75rem;
 }
 
+/* Case study: phone screens in rows, wider than the text column */
+.case-back {
+  margin: 0;
+}
+
+.case-back + h1 {
+  margin-top: 2.5rem;
+}
+
+.case section {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.case section > p {
+  max-width: 38rem;
+}
+
+.case h2 {
+  margin-top: 4rem;
+}
+
+figure.phones {
+  display: grid;
+  gap: 1.25rem 2rem;
+  max-width: 85%;
+  margin: 3.5rem 0 4rem;
+}
+
+figure.phones--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+figure.phones--two {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 38rem;
+}
+
+figure.phones--one {
+  max-width: 19rem;
+}
+
+.phones img,
+.phones video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11% / 5.1%;
+  background: #0d0d0f;
+  box-shadow: 0 0 0 1px var(--border), 0 1.5rem 3rem -1.5rem rgba(0, 11, 61, 0.35);
+}
+
+.phones figcaption {
+  grid-column: 1 / -1;
+  float: none;
+  max-width: 34rem;
+  margin-right: 0;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.case section > p.case-note {
+  font-size: 1.1rem;
+  line-height: 1.6rem;
+  color: var(--text-muted);
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0c0e16;
@@ -812,5 +879,34 @@ section.contact {
 
   img {
     width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  figure.phones {
+    max-width: 100%;
+    gap: 1rem;
+  }
+
+  figure.phones--one {
+    max-width: 17rem;
+  }
+
+  /* Three phones are too small side by side, so the row scrolls */
+  figure.phones--three {
+    grid-template-columns: repeat(3, 62vw);
+    overflow-x: auto;
+    padding-bottom: 1.5rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .phones--three > * {
+    scroll-snap-align: start;
+  }
+
+  .phones--three figcaption {
+    position: sticky;
+    left: 0;
+    width: 80vw;
   }
 }

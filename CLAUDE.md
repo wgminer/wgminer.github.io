@@ -20,7 +20,7 @@ Personal site for Will Miner (williamminer.com), hosted on GitHub Pages. Plain s
 npm run dev
 ```
 
-In the Claude desktop app, start the `site` config from `.claude/launch.json` with `preview_start` and check changes in the Browser pane. Harness, World Clock, and Sounds 404 locally since they live in other repos.
+In the Claude desktop app, start the `site` config from `.claude/launch.json` with `preview_start` and check changes in the Browser pane. Harness, Sentence, Coats of Arms, World Clock, and Sounds 404 locally since they live in other repos.
 
 No build, lint, or test setup.
 
@@ -28,6 +28,7 @@ No build, lint, or test setup.
 
 - `index.html` - Homepage: intro, Speaking and writing, Projects
 - `blog/<slug>/index.html` - Published posts (currently none); `blog/<slug>.md` is the source draft
+- `run-and-bass/index.html` - Run and Bass case study, with its images and clips beside it
 - `style.css` - All styling, light and dark themes
 - `smoke.js` - Footer smoke: noise shader carried by a small CPU fluid simulation; pauses off screen, holds still for reduced motion, and falls back to the CSS gradient without WebGL 2
 - `img/share/` - 1200x630 social share cards (`og:image` / `twitter:image`), one per page
@@ -43,6 +44,7 @@ No build, lint, or test setup.
 
 ## Notes
 
-- Projects (Harness, World Clock, Sounds) live in separate repos served under the same domain, so they're linked with relative paths in the same tab. WordCalc is hosted elsewhere and opens in a new tab.
+- Projects (Harness, Sentence, Coats of Arms, World Clock, Sounds) live in separate repos served under the same domain, so they're linked with relative paths in the same tab.
+- `run-and-bass/` is a case study page in this repo. The app itself is private; its screens were captured in a simulator.
 - `art-generator.js`, `experiments/`, `img/backgrounds/`, and the unused images in `img/` are leftovers not referenced by any page
 - `config.js` is gitignored and unused
