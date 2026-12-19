@@ -6,16 +6,4 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url>
-    <loc>https://williamminer.com/blog/hiring-at-slack/</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
-  <url>
-    <loc>https://williamminer.com/blog/ux-team-cadence/</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
-  <url>
-    <loc>https://williamminer.com/blog/structuring-design-at-2u/</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
 </urlset>
