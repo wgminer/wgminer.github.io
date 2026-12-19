@@ -15,6 +15,7 @@
   --border-light: #dce0ea;
   --surface: #e6eaf3;
   --surface-hover: #d8deeb;
+  --footer-fade: #ffffff;
   --hr: #c8cdd9;
   --danger: #b91c1c;
   --code-bg: rgba(0, 47, 167, 0.06);
@@ -33,7 +34,8 @@ html {
   min-height: 100vh;
 }
 
-html.is-loaded main {
+html.is-loaded main,
+html.is-loaded .site-footer {
   opacity: 1;
   filter: blur(0);
   transform: translateY(0);
@@ -44,12 +46,14 @@ html.is-loaded main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.is-loading main {
+  html.is-loading main,
+  html.is-loading .site-footer {
     filter: none;
     transform: none;
   }
 
-  html.is-loaded main {
+  html.is-loaded main,
+  html.is-loaded .site-footer {
     transition: none;
   }
 }
@@ -537,10 +541,36 @@ label.margin-toggle:not(.sidenote-number) {
   height: 100%;
 }
 
-/* Speaking + Projects rhythm:
-   line gap < title→description < item gap < section gap */
+/* Homepage rhythm, tuned to the visible gap from baseline to cap height:
+   title→description < heading→list < paragraph and item gaps < section gap */
+section.intro,
+section.list-section,
+section.send-off {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.intro > p {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.intro > p.subtitle {
+  margin-top: 2rem;
+  margin-bottom: 1.6rem;
+}
+
+section.list-section {
+  margin-top: 5rem;
+}
+
 section.list-section > h2 {
-  margin-top: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 1.45rem;
+}
+
+section.list-section > ul.link-list {
+  margin-top: 0;
 }
 
 section > ul.link-list {
@@ -604,12 +634,33 @@ ul.link-list a:not(.skip-link):not(:hover):not(:focus-visible) {
   animation: link-wave 0.5s linear infinite;
 }
 
-.contact-links a + a {
-  margin-left: 1rem;
+.send-off {
+  margin-top: 5rem;
 }
 
-.send-off {
-  margin-top: 10rem;
+.send-off > p {
+  margin: 0;
+}
+
+/* Footer: the page background fades into a tint. border-image paints the
+   gradient past the footer to the window edges, and 8px down over the body margin. */
+.site-footer {
+  margin-top: 0;
+  /* The body has no right gutter, so mirror its left one */
+  margin-right: 14.3%;
+  padding: 20rem 0 2rem;
+  border-image: linear-gradient(var(--bg), var(--footer-fade)) fill 0 / 0 / 0 100vw 8px;
+}
+
+.site-footer > p {
+  margin: 0;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 1.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -627,12 +678,18 @@ ul.link-list a:not(.skip-link):not(:hover):not(:focus-visible) {
     --border-light: #252a3c;
     --surface: #161a28;
     --surface-hover: #1f2436;
+    --footer-fade: #343c62;
     --hr: #343a50;
     --danger: #fca5a5;
     --code-bg: rgba(107, 127, 255, 0.1);
     --selection-bg: #2a3280;
     --selection-text: #eef0ff;
     color-scheme: dark;
+  }
+
+  /* Lifted so the links stay readable on the lighter end of the fade */
+  .site-footer {
+    --link: #a3b0ff;
   }
 
   a:not(.skip-link),
@@ -678,6 +735,14 @@ ul.link-list a:not(.skip-link):not(:hover):not(:focus-visible) {
 
   section > ul.link-list {
     width: 100%;
+  }
+
+  article {
+    padding-top: 2.5rem;
+  }
+
+  .site-footer {
+    margin-right: 0;
   }
 
   figure {

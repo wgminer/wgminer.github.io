@@ -54,7 +54,8 @@
           color-scheme: dark;
         }
       }
-      html.is-loading main {
+      html.is-loading main,
+      html.is-loading .site-footer {
         opacity: 0;
         filter: blur(6px);
         transform: translateY(12px);
@@ -70,23 +71,18 @@
     <main id="main">
     <article>
       <h1>Will Miner</h1>
-      <section>
+      <section class="intro">
         <p class="subtitle">
           Hi, I'm Will Miner, a designer and product leader based in New York.
         </p>
         <p>
-          I focus on building tools that help people think, collaborate, and get work done. Currently, I lead design at Slack for the developer ecosystem, exploring how agents can make people's working lives simpler, more pleasant, and more productive.
+          I focus on building tools that help people think, collaborate, and get work done. Currently, I lead design at <a href="https://slack.com/" target="_blank" rel="noopener noreferrer">Slack<span class="sr-only"> (opens in new tab)</span></a> for the developer ecosystem, exploring how agents can make people's working lives simpler, more pleasant, and more productive.
         </p>
         <p>
           My background spans product design, business operations, and software development, with roots in human factors and information science. I've spent the past fifteen years at startups and large enterprises. I'm drawn to problems where there's a gap between how people work and how they want to work, and where technology can close it. I care about making things that treat people with dignity, are a pleasure to use, and do just enough.
         </p>
         <p>
           Outside of work, I enjoy <a href="https://www.mohonkpreserve.org/" target="_blank" rel="noopener noreferrer">trail running<span class="sr-only"> (opens in new tab)</span></a>, <a href="https://www.usna.usda.gov/discover/gardens-collections/national-bonsai-penjing-museum" target="_blank" rel="noopener noreferrer">indoor gardening<span class="sr-only"> (opens in new tab)</span></a>, <a href="https://dec.ny.gov/places/upper-esopus-creek-trout-fishing" target="_blank" rel="noopener noreferrer">fly fishing<span class="sr-only"> (opens in new tab)</span></a>, <a href="https://www.moma.org/" target="_blank" rel="noopener noreferrer">art history<span class="sr-only"> (opens in new tab)</span></a>, and <a href="https://www.youtube.com/watch?v=Ri5yw_5b7zU" target="_blank" rel="noopener noreferrer">drum and bass<span class="sr-only"> (opens in new tab)</span></a> music.
-        </p>
-        <p class="contact-links">
-          <a href="mailto:wgminer@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/in/williamminer/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
-          <a href="https://github.com/wgminer" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
         </p>
       </section>
 
@@ -189,6 +185,13 @@
       </section>
     </article>
     </main>
+    <footer class="site-footer">
+      <p class="contact-links">
+        <a href="mailto:wgminer@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/williamminer/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://github.com/wgminer" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+      </p>
+    </footer>
     <script>
       (function () {
         var root = document.documentElement;
