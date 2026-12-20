@@ -20,7 +20,7 @@ Personal site for Will Miner (williamminer.com), hosted on GitHub Pages. Plain s
 npm run dev
 ```
 
-In the Claude desktop app, start the `site` config from `.claude/launch.json` with `preview_start` and check changes in the Browser pane. Harness, Sentence, Coats of Arms, World Clock, and Sounds 404 locally since they live in other repos.
+To show a visual change, run the dev server in the background; it opens the site in Will's default browser. If it is already running, use `open http://localhost:8000`. Don't use the Claude app's built-in browser (`preview_start`, the Browser pane). Harness, Sentence, Coats of Arms, World Clock, and Sounds 404 locally since they live in other repos.
 
 No build, lint, or test setup.
 
