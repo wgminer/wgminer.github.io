@@ -9,6 +9,8 @@
   --text-subtle: #7a7f8f;
   --link: #002fa7;
   --link-hover: #003dcc;
+  --contact-link: #002fa7;
+  --contact-link-hover: #003dcc;
   --accent: #002fa7;
   --accent-hover: #003dcc;
   --border: #c8cdd9;
@@ -89,6 +91,48 @@ body {
   top: 0;
   outline: 2px solid var(--bg);
   outline-offset: 2px;
+}
+
+.theme-switch {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  /* Keeps the icon clear of text scrolling under it on phones */
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.theme-switch:hover {
+  color: var(--link-hover);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+
+.theme-switch svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html:not([data-theme="dark"]) .theme-switch__sun,
+html[data-theme="dark"] .theme-switch__moon {
+  display: none;
 }
 
 .sr-only {
@@ -559,6 +603,7 @@ section.contact {
 }
 
 .intro > p.subtitle {
+  text-wrap: balance;
   margin-top: 2rem;
   margin-bottom: 1.6rem;
 }
@@ -670,57 +715,61 @@ section.contact {
 }
 
 .contact-links {
+  --link: var(--contact-link);
+  --link-hover: var(--contact-link-hover);
   display: flex;
   flex-wrap: wrap;
   margin: 0;
   gap: 0.5rem 1.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c0e16;
-    --text: #d4d8e8;
-    --text-muted: #a4aac0;
-    --text-subtle: #8088a0;
-    /* IKB family, lifted for dark backgrounds */
-    --link: #6b7fff;
-    --link-hover: #c4cbff;
-    --accent: #6b7fff;
-    --accent-hover: #c4cbff;
-    --border: #343a50;
-    --border-light: #252a3c;
-    --surface: #161a28;
-    --surface-hover: #1f2436;
-    --footer-fade: #1b2038;
-    --smoke-shadow: #1a2040;
-    --smoke-light: #4c578c;
-    --hr: #343a50;
-    --danger: #fca5a5;
-    --code-bg: rgba(107, 127, 255, 0.1);
-    --selection-bg: #2a3280;
-    --selection-text: #eef0ff;
-    color-scheme: dark;
-  }
-
+/* The script in the page head sets data-theme from the switch or the system setting */
+:root[data-theme="dark"] {
+  --bg: #0c0e16;
+  --text: #d4d8e8;
+  --text-muted: #a4aac0;
+  --text-subtle: #8088a0;
+  /* IKB family, lifted for dark backgrounds */
+  --link: #6b7fff;
+  --link-hover: #c4cbff;
   /* Lifted so the links stay readable over the smoke */
-  .contact-links {
-    --link: #c4cbff;
-    --link-hover: #eef0ff;
-  }
+  --contact-link: #c4cbff;
+  --contact-link-hover: #eef0ff;
+  --accent: #6b7fff;
+  --accent-hover: #c4cbff;
+  --border: #343a50;
+  --border-light: #252a3c;
+  --surface: #161a28;
+  --surface-hover: #1f2436;
+  --footer-fade: #1b2038;
+  --smoke-shadow: #1a2040;
+  --smoke-light: #4c578c;
+  --hr: #343a50;
+  --danger: #fca5a5;
+  --code-bg: rgba(107, 127, 255, 0.1);
+  --selection-bg: #2a3280;
+  --selection-text: #eef0ff;
+  color-scheme: dark;
+}
 
-  a:not(.skip-link),
-  a:not(.skip-link):visited {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='5' viewBox='0 0 20 5' fill='none'%3E%3Cpath d='M0 2.5c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8' stroke='%236b7fff' stroke-opacity='0.4' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
-  }
+[data-theme="dark"] a:not(.skip-link),
+[data-theme="dark"] a:not(.skip-link):visited {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='5' viewBox='0 0 20 5' fill='none'%3E%3Cpath d='M0 2.5c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8' stroke='%236b7fff' stroke-opacity='0.4' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
+}
 
-  a:not(.skip-link):hover,
-  a:not(.skip-link):focus-visible {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='5' viewBox='0 0 20 5' fill='none'%3E%3Cpath d='M0 2.5c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8' stroke='%23c4cbff' stroke-width='1.65' stroke-linecap='round'/%3E%3C/svg%3E");
-  }
+[data-theme="dark"] a:not(.skip-link):hover,
+[data-theme="dark"] a:not(.skip-link):focus-visible {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='5' viewBox='0 0 20 5' fill='none'%3E%3Cpath d='M0 2.5c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8' stroke='%23c4cbff' stroke-width='1.65' stroke-linecap='round'/%3E%3C/svg%3E");
+}
 
-  img {
-    box-shadow: 0 0 0 1px var(--border);
-  }
+/* The links' own color transition would hold them back until the theme fade ends */
+.theme-fading a:not(.skip-link),
+.theme-fading a:not(.skip-link):visited {
+  transition: background-image 3s ease;
+}
+
+[data-theme="dark"] img {
+  box-shadow: 0 0 0 1px var(--border);
 }
 
 

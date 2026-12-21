@@ -297,13 +297,15 @@
   var frame = 0;
   var visible = false;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var dark = window.matchMedia("(prefers-color-scheme: dark)");
 
   function readColors() {
     var styles = getComputedStyle(footer);
     ["shadow", "light"].forEach(function (name) {
-      var hex = parseInt(styles.getPropertyValue("--smoke-" + name).trim().slice(1), 16);
-      gl.uniform3f(uniforms[name], (hex >> 16) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255);
+      // Hex as written in the CSS, or rgb() where the browser can fade the variable
+      var value = styles.getPropertyValue("--smoke-" + name).trim();
+      var hex = parseInt(value.slice(1), 16);
+      var rgb = value[0] === "#" ? [hex >> 16, (hex >> 8) & 255, hex & 255] : value.match(/[\d.]+/g);
+      gl.uniform3f(uniforms[name], rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
     });
   }
 
@@ -318,6 +320,7 @@
     last = now;
     time += dt;
     moveAir(dt);
+    if (document.documentElement.classList.contains("theme-fading")) readColors();
     draw();
     frame = requestAnimationFrame(tick);
   }
@@ -403,10 +406,10 @@
   window.addEventListener("resize", resize);
   window.addEventListener("pointermove", stir, { passive: true });
   still.addEventListener("change", update);
-  dark.addEventListener("change", function () {
+  new MutationObserver(function () {
     readColors();
     if (visible) draw();
-  });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
   canvas.addEventListener("webglcontextlost", function () {
     visible = false;
     cancelAnimationFrame(frame);
