@@ -252,6 +252,7 @@ p {
   margin-bottom: 1.4rem;
   padding-right: 0;
   vertical-align: baseline;
+  text-wrap: pretty;
 }
 
 /* Chapter Epigraphs */
