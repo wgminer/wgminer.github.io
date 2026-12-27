@@ -710,6 +710,28 @@ main {
   pointer-events: none;
 }
 
+/* Phone browsers fill the space behind their bottom toolbar with the flat page
+   color, so the footer fades back to it instead of ending in a hard line */
+@media (hover: none) and (pointer: coarse) {
+  .site-footer {
+    --floor-fade: 14rem;
+    border-image-source: linear-gradient(var(--bg), var(--footer-fade) calc(100% - var(--floor-fade)), var(--bg));
+  }
+
+  .smoke {
+    --floor-mask: linear-gradient(
+      to top,
+      transparent,
+      rgba(0, 0, 0, 0.16) calc(var(--floor-fade) * 0.25),
+      rgba(0, 0, 0, 0.5) calc(var(--floor-fade) * 0.5),
+      rgba(0, 0, 0, 0.84) calc(var(--floor-fade) * 0.75),
+      #000 var(--floor-fade)
+    );
+    -webkit-mask-image: var(--floor-mask);
+    mask-image: var(--floor-mask);
+  }
+}
+
 section.contact {
   margin-top: 5rem;
 }
